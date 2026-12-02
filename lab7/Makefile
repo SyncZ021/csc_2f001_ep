@@ -5,14 +5,20 @@
 LDFLAGS=
 LIBS=
 CFLAGS=-Wall -Werror -g -std=c++20
-BIN=bank
+BIN=bank monster
 
 all: $(BIN)
 
 bank: main.o
 	g++ $(LDFLAGS) -o $@ $^ $(LIBS)
 
-%.o: %.cpp treemap.h account.h lanister.h
+monster: monster.o
+	g++ $(LDFLAGS) -o $@ $^ $(LIBS)
+
+main.o: main.cpp treemap.h account.h lanister.h
+	g++ $(CFLAGS) -o $@ -c $<
+
+monster.o: monster.cpp
 	g++ $(CFLAGS) -o $@ -c $<
 
 clean:
