@@ -99,6 +99,9 @@ struct treemap_t {
         bool operator != (const iterator_t& it) const{
             return this->cur != it.cur;
         };
+        pair_t& operator *(){
+            return *cur;
+        };
     };
     iterator_t begin(){
         return iterator_t{root}; // use curly braces to create an iterator_t object directly
