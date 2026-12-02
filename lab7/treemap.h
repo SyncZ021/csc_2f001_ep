@@ -96,6 +96,9 @@ struct treemap_t {
             next();
             return *this; // *this instead of this since the type required is iterator_t&
         };
+        bool operator != (const iterator_t& it) const{
+            return this->cur != it.cur;
+        };
     };
     iterator_t begin(){
         return iterator_t{root}; // use curly braces to create an iterator_t object directly
@@ -104,6 +107,9 @@ struct treemap_t {
                                    // thus the function returns V& instead of V
         node_t* node=lookup(&root, nullptr, &key, true);
         return node->value;
+    };
+    iterator_t end(){
+        return iterator_t{nullptr};
     };
 };
 
