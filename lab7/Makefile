@@ -12,7 +12,7 @@ all: $(BIN)
 bank: main.o
 	g++ $(LDFLAGS) -o $@ $^ $(LIBS)
 
-%.o: %.cpp treemap.h 
+%.o: %.cpp treemap.h account.h
 	g++ $(CFLAGS) -o $@ -c $<
 
 clean:

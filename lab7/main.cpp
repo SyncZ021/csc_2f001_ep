@@ -1,6 +1,7 @@
 #include "treemap.h"
 #include <string>
 #include <iostream>
+#include "account.h"
 
 int main(){
     treemap_t<std::string, double>::pair_t pair{"Tyrion", 2.0}; // cannot use :: after an instance, :: only follows a type
@@ -29,5 +30,6 @@ int main(){
     for(auto& [key, value]: map) {
     std::cout << key << " => " << value << std::endl;
     }
+    account_t a = 42;
     return 0;
 }
