@@ -26,9 +26,8 @@ int main(){
 
     std::cout << map.at("Kevan") << std::endl;
     map.display();
-    for(auto it=map.begin(); it!=map.end(); ++it) {
-    auto& pair = *it;
-    std::cout << pair.key << " => " << pair.value << std::endl;
+    for(auto& [key, value]: map) {
+    std::cout << key << " => " << value << std::endl;
     }
     return 0;
 }
