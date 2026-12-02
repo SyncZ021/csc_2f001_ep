@@ -19,6 +19,25 @@ struct treemap_t {
     treemap_t(): root{nullptr}{
 
     };
+    node_t* lookup(node_t** pcur, node_t* parent, const K* key, bool create){
+        if (*pcur==nullptr){
+            if (!create){
+                return nullptr;
+            }
+            else{
+                *pcur = new node_t { parent };
+                (*pcur)->key = *key;
+            }
+        }
+        node_t* cur = *pcur;
+        if (*key < cur->key){
+            return lookup(&cur->left, cur, key, create);
+        }
+        if (cur->key<*key){
+            return lookup(&cur->right, cur, key, create);
+        }
+        return cur;
+    };
 };
 
 #endif
