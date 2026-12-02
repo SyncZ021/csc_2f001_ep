@@ -4,9 +4,9 @@
 #include "account.h"
 
 int main(){
-    treemap_t<std::string, double>::pair_t pair{"Tyrion", 2.0}; // cannot use :: after an instance, :: only follows a type
+    treemap_t<std::string, account_t>::pair_t pair{"Tyrion", 2.0}; // cannot use :: after an instance, :: only follows a type
     std::cout << pair.key << ": " << pair.value << "€" << std::endl;
-    treemap_t<std::string, double> map;
+    treemap_t<std::string, account_t> map;
     std::string name;
 
     name = "Tyrion";
