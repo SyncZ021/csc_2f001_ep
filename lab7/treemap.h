@@ -41,12 +41,12 @@ struct treemap_t {
         }
         return cur;
     };
-    void set_at(const K key, const V value){
+    void set_at(const K& key, const V& value){
         node_t* node=lookup(&root, nullptr, &key, true); // need to use address-of operator (&) for key since
                                                         // lookup() takes const K* key instead of const K key  
         node->value=value;
     };
-    V at(const K key){
+    V& at(const K& key){
         node_t* node=lookup(&root, nullptr, &key, false);
         if (node==nullptr){
             std::cout << "key does not exist" << std::endl;
@@ -95,6 +95,11 @@ struct treemap_t {
     };
     iterator_t begin(){
         return iterator_t{root}; // use curly braces to create an iterator_t object directly
+    };
+    V& operator [] (const K& key){ // roughly the same as at() but different in signiture, 
+                                   // thus the function returns V& instead of V
+        node_t* node=lookup(&root, nullptr, &key, true);
+        return node->value;
     };
 };
 
