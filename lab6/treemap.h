@@ -1,5 +1,8 @@
 #ifndef TREEMAP_H
 #define TREEMAP_H
+#include <string>
+#include <iostream>
+#include <cstdlib>
 
 template <class K, class V>
 struct treemap_t {
@@ -38,6 +41,19 @@ struct treemap_t {
         }
         return cur;
     };
+    void set_at(const K key, const V value){
+        node_t* node=lookup(&root, nullptr, &key, true); // need to use address-of operator (&) for key since
+                                                        // lookup() takes const K* key instead of const K key  
+        node->value=value;
+    };
+    V at(const K key){
+        node_t* node=lookup(&root, nullptr, &key, false);
+        if (node==nullptr){
+            std::cout << "key does not exist" << std::endl;
+            exit(1);
+        }
+        return node->value;
+    }
 };
 
 #endif
