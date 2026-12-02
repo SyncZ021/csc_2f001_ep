@@ -93,6 +93,9 @@ struct treemap_t {
             }
         };
     };
+    iterator_t begin(){
+        return iterator_t{root}; // use curly braces to create an iterator_t object directly
+    };
 };
 
 #endif
