@@ -5,14 +5,14 @@
 LDFLAGS=
 LIBS=
 CFLAGS=-Wall -Werror -g -std=c++20
-BIN=ast
+BIN=bank
 
 all: $(BIN)
 
-ast: main.o
+bank: main.o
 	g++ $(LDFLAGS) -o $@ $^ $(LIBS)
 
-%.o: %.cpp node.h 
+%.o: %.cpp treemap.h 
 	g++ $(CFLAGS) -o $@ -c $<
 
 clean:
