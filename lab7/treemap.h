@@ -92,6 +92,10 @@ struct treemap_t {
                 cur=cur->parent;
             }
         };
+        iterator_t& operator ++(){
+            next();
+            return *this; // *this instead of this since the type required is iterator_t&
+        };
     };
     iterator_t begin(){
         return iterator_t{root}; // use curly braces to create an iterator_t object directly
