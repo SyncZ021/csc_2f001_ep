@@ -15,4 +15,11 @@ struct account_t{
     };
 };
 
+std::ostream& operator << (std::ostream& os, const account_t& account){
+    os << account.balance << "€ " << "(" << account.note << ")";
+    return os;
+}; // If defined within account_t, an implicit this parameter is added, 
+// resulting in a total of 3 parameters, whereas a binary operator <<
+// is only permitted to have 2.
+
 #endif

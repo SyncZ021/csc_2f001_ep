@@ -31,5 +31,7 @@ int main(){
     std::cout << key << " => " << value << std::endl;
     }
     account_t a = 42;
+    a.note = "best client ever";
+    std::cout << a << std::endl;
     return 0;
 }
